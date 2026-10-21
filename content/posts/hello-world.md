@@ -19,9 +19,10 @@ tags: ["开篇"]
 
 ## 关于这个博客
 
-- 技术栈：Hugo + PaperMod 主题
+- 技术栈：Hugo + Vno 主题
 - 托管：Cloudflare Pages（免费、全球 CDN）
 - 域名：8023.lol
+- 写作：Markdown，极简，不折腾
 
 ## 接下来
 

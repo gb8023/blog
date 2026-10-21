@@ -1,52 +1,87 @@
-baseURL = 'https://8023.lol/'
-locale = 'zh-cn'
-title = '8023'
-theme = 'PaperMod'
+# 基础设置
+title = "G.B"
+baseURL = "https://8023.lol/"
+theme = "vno-hugo"
 
-publishDir = 'public'
+# 语言
 defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
-summaryLength = 50
+
+[languages]
+  [languages.zh-cn]
+    label = '简体中文'
+    weight = 20
+
+# 分页
 paginate = 10
+paginatePath = "page"
 
-pygmentsCodeFences = true
-pygmentsUseClasses = true
+# 菜单
+[menu]
+  [[menu.main]]
+    name = "首页"
+    identifier = "home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "文章"
+    identifier = "posts"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    name = "标签"
+    identifier = "tags"
+    url = "/tags/"
+    weight = 20
+  [[menu.main]]
+    name = "关于"
+    identifier = "about"
+    url = "/about/"
+    weight = 30
 
-[outputs]
-  home = ['HTML', 'RSS']
+[taxonomies]
+  tag = "tags"
 
-[[menu.main]]
-  name = '首页'
-  url = '/'
-  weight = 1
-[[menu.main]]
-  name = '文章'
-  url = '/posts/'
-  weight = 2
-[[menu.main]]
-  name = '关于'
-  url = '/about/'
-  weight = 3
-
+# 主题参数
 [params]
-  title = '8023'
-  description = '一个安静的个人博客'
-  author = '8023'
-  showToc = true
-  TocOpen = false
-  homeInfoParams = { Title = "你好，我是 8023 👋", Content = "这里记录我的想法、项目和日常。" }
-  socialIcons = [
-    { name = "GitHub", url = "https://github.com/gb8023" },
-    { name = "RSS", url = "/index.xml" },
-  ]
-  cover = { linkFullImages = true, responsiveImages = true }
-  hideEmailInSearchResults = true
-  keywords = ["博客", "技术", "生活"]
+author = "G.B"
+subtitle = "记录 · 思考 · 分享"
+description = "G.B 的个人博客，记录生活与思考。"
+welcomeMessage = "你好，我是 G.B"
 
-[privacy]
-  [privacy.googleAnalytics]
-    disable = true
-  [privacy.x]
-    disable = true
-  [privacy.youtube]
-    disable = true
+# 支持颜色: blue, green, purple, red, orange 或 slate。不需要就留空。
+coverColor = "red"
+
+# 评论系统（默认关闭，留空）
+[params.comment]
+disqus = ""
+duoshuo = ""
+
+[params.comment.gitalk]
+ID = ""
+secret = ""
+repo = ""
+owner = ""
+
+# 社交链接（填你的账号，留空则不显示）
+[params.social]
+weibo = ""
+github = "gb8023"
+twitter = ""
+gplus = ""
+mail = ""
+linkedin = ""
+
+# 博客按钮（不应移除）
+[params.blogButton]
+title = "Blog"
+description = "Visit blog"
+
+# 版权
+[params.copyright]
+license = 'CC BY-NC-SA 4.0'
+license_link = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
+
+# 文章链接格式
+[permalinks]
+posts = "/:year/:month/:title/"
