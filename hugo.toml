@@ -18,7 +18,6 @@ paginate = 10
 paginatePath = "page"
 
 # 输出格式
-title = "G.B"
 [outputs]
   home = ["HTML", "RSS"]
 
