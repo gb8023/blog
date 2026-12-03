@@ -5,6 +5,7 @@ theme = "vno-hugo"
 
 # 语言
 defaultContentLanguage = 'zh-cn'
+languageCode = 'zh-cn'
 hasCJKLanguage = true
 
 [languages]
@@ -16,7 +17,8 @@ hasCJKLanguage = true
 paginate = 10
 paginatePath = "page"
 
-# 输出格式（必须显式声明，否则多语言下首页 HTML 会回退到 RSS）
+# 输出格式
+title = "G.B"
 [outputs]
   home = ["HTML", "RSS"]
 
@@ -49,7 +51,7 @@ paginatePath = "page"
 # 主题参数
 [params]
 author = "G.B"
-subtitle = "记录 · 思考 · 分享"
+subTitle = "记录 · 思考 · 分享"
 description = "G.B 的个人博客，记录生活与思考。"
 welcomeMessage = "你好，我是 G.B"
 

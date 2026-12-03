@@ -1,18 +1,36 @@
-{{ define "main" }}
-<div class="main-post-list hidden">
-    <ol class="post-list">
-        {{ range .Paginator.Pages }}
-        <li>
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <span class="mobile btn-mobile-menu">
+    <i class="fa fa-list btn-mobile-menu__icon"></i>
+    <i class="fa fa-angle-up btn-mobile-close__icon hidden"></i>
+  </span>
+  {{ partial "side-panel.html" . }}
+  <div class="content-wrapper">
+    <div class="content-wrapper__inner">
+      <div class="main-post-list hidden">
+        <ol class="post-list">
+          {{ range .Paginator.Pages }}
+          <li>
             <h2 class="post-list__post-title post-title"><a href="{{ .RelPermalink }}" title="To {{ .RelPermalink }}">{{ .Title }}</a></h2>
             <p class="excerpt">{{ .Summary | truncate 250 }}&hellip;</p>
             <div class="post-list__meta">
-                <time datetime="{{ .Date.Format " 2006-01-02 15:04:05 -0700 " }}" class="post-list__meta--date date">{{ .Date.Format "2006-01-02" }}</time>
-                {{ with .Params.tags }} <span class="post-list__meta--tags tags"> {{ range . }}  • <a href="{{ "tags" | absURL }}/{{ . | urlize }}">{{ . }}</a> {{ end }} </span> {{ end }}
-                <a class="btn-border-small" href={{ .RelPermalink }}>{{ T "continue" }}</a></div>
+              <time datetime="{{ .Date.Format " 2006-01-02 15:04:05 -0700 " }}" class="post-list__meta--date date">{{ .Date.Format "2006-01-02" }}</time>
+              {{ with .Params.tags }}<span class="post-list__meta--tags tags">{{ range . }} • <a href="{{ "tags" | absURL }}/{{ . | urlize }}">{{ . }}</a>{{ end }}</span>{{ end }}
+              <a class="btn-border-small" href="{{ .RelPermalink }}">{{ T "continue" }}</a>
+            </div>
             <hr class="post-list__divider" />
-        </li>
-        {{ end }}
-    </ol>
-    {{ partial "pagination.html" . }}
-</div>
-{{ end }}
+          </li>
+          {{ end }}
+        </ol>
+        {{ partial "pagination.html" . }}
+      </div>
+      {{ partial "footer.html" . }}
+    </div>
+  </div>
+  {{ partial "external.html" . }}
+</body>
+</html>
