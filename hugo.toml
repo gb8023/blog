@@ -90,3 +90,5 @@ license_link = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 # 文章链接格式
 [permalinks]
 posts = "/:year/:month/:title/"
+
+# rebuild: refresh theme avatar
